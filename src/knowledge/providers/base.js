@@ -5,7 +5,7 @@ export class BaseKnowledgeProvider {
   /**
    * Guarda el modelo conceptual de conocimiento en el almacenamiento del proveedor.
    * @param {string} projectDir - Directorio raíz del proyecto.
-   * @param {object} config - Configuración del proyecto (ai-methodology.config.json).
+   * @param {object} config - Configuración del proyecto (.ai-methodology/config.json).
    * @param {object} knowledgeModel - Modelo conceptual ProjectKnowledge.
    * @returns {Promise<object>} Resultado de la persistencia.
    */

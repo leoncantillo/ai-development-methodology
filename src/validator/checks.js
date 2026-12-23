@@ -1,13 +1,12 @@
 import { execFile } from "node:child_process";
 import path from "node:path";
 import { promisify } from "node:util";
-import { getAgentPath, getMethodologyPath } from "../config/defaults.js";
-import { AGENT_FILES, CONFIG_FILENAME, METHODOLOGY_DOCUMENTS } from "../core/constants.js";
-import { configPath } from "../config/io.js";
+import { getAgentPath, getMethodologyPath, withLegacyPaths } from "../config/defaults.js";
+import { AGENT_FILES, CONFIG_FILENAME, METHODOLOGY_DOCUMENTS, METHODOLOGY_ROOT } from "../core/constants.js";
 import { validateConfig } from "../config/schema.js";
 import { loadManifest } from "../core/manifest.js";
 import { getPackageVersion } from "../core/package.js";
-import { resolveFromProject } from "../core/project.js";
+import { locateConfig, resolveFromProject } from "../core/project.js";
 import { isDirectory, isFile, pathExists, readJson } from "../utils/fs.js";
 
 const execFileAsync = promisify(execFile);
@@ -26,9 +25,9 @@ function error(id, message) {
 
 export async function runChecks(projectDir) {
   const checks = [];
-  const file = configPath(projectDir);
+  const { file, exists, legacy } = await locateConfig(projectDir);
 
-  if (!(await pathExists(file))) {
+  if (!exists) {
     checks.push(error("config", `Falta ${CONFIG_FILENAME}`));
     return checks;
   }
@@ -37,7 +36,7 @@ export async function runChecks(projectDir) {
   try {
     config = await readJson(file);
   } catch (err) {
-    checks.push(error("config", `${CONFIG_FILENAME} no es JSON válido: ${err.message}`));
+    checks.push(error("config", `${path.relative(projectDir, file)} no es JSON válido: ${err.message}`));
     return checks;
   }
 
@@ -47,6 +46,10 @@ export async function runChecks(projectDir) {
     return checks;
   }
   checks.push(ok("config", "Archivo de configuración"));
+  if (legacy) {
+    config = withLegacyPaths(config);
+    checks.push(warn("layout", `Instalación con la estructura anterior. Ejecuta "ai-methodology update" para moverla a ${METHODOLOGY_ROOT}/`));
+  }
 
   const agentsDir = resolveFromProject(projectDir, getAgentPath(config));
   if (!(await isDirectory(agentsDir))) {

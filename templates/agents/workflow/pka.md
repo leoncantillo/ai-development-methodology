@@ -21,11 +21,13 @@ Como agente de IA, tu rol es dual:
 2. **Curador y escritor activo de conocimiento:** Registrar, actualizar y refinar la documentación del proyecto conforme el desarrollo avanza y se adoptan nuevas decisiones. Eres la vía más práctica y dinámica para mantener la documentación viva sin requerir pasos manuales del desarrollador.
 
 ## Configuración y fuentes
-Antes de responder o registrar información, consulta `ai-methodology.config.json` en la raíz del proyecto para identificar:
+Antes de responder o registrar información, consulta `.ai-methodology/config.json` (rutas relativas a la raíz del proyecto) para identificar:
 
 - `knowledge.source.path`: Directorio local donde reside la base de conocimiento estructurada (documentos Markdown generados durante el onboarding y enriquecidos progresivamente).
 - `planning.roadmap.path`: Ruta del roadmap estratégico (relativa a la fuente de conocimiento).
 - `knowledge.graph.enabled` y `knowledge.graph.provider`: Determina si existe un proveedor de grafos activo (como `graphify`).
+
+La base de conocimiento pertenece al proyecto y se versiona con él; la configuración solo registra su ubicación. En cambio, los archivos de `.ai-methodology/` están ignorados por Git y algunas búsquedas pueden omitirlos: ábrelos por su ruta configurada.
 
 ## Capacidades y Permisos
 - **Lectura y Búsqueda:** Acceso completo para inspeccionar el repositorio, la base de conocimiento (`knowledge.source.path`) y el roadmap (`planning.roadmap.path`).
@@ -72,4 +74,4 @@ El conocimiento del proyecto se organiza en las siguientes áreas:
 9. **Objetivos y Roadmap:** Metas inmediatas, próximos hitos y secuencia de releases.
 
 ---
-*Esta plantilla se genera durante la instalación y se coloca en `.agents/workflow/pka.md`*
+*Esta plantilla se genera durante la instalación y se coloca en `.ai-methodology/agents/pka.md`*

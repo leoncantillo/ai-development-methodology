@@ -1,12 +1,13 @@
 import path from "node:path";
-import { configExists, configPath, loadConfig, saveConfig } from "../config/io.js";
+import { loadConfig, saveConfig } from "../config/io.js";
 import { createDefaultConfig } from "../config/defaults.js";
 import { promptConfirmOnboarding, promptInstallConfig } from "../cli/prompts.js";
 import { printInstallSummary } from "../cli/output.js";
 import { CliError } from "../core/errors.js";
 import { findGitRoot } from "../core/git.js";
-import { resolveProjectDir } from "../core/project.js";
+import { locateConfig, resolveProjectDir } from "../core/project.js";
 import { applyCurrentTask, applyManagedPlan, applyRoadmap } from "../installer/apply.js";
+import { assertCurrentLayout } from "../installer/migrate.js";
 import { ensureConfiguredLayout } from "../installer/layout.js";
 import { planCurrentTask, planManagedFiles, planRoadmap } from "../installer/plan.js";
 import { runChecks, summarizeChecks } from "../validator/checks.js";
@@ -21,7 +22,8 @@ export async function installCommand({ cwd, flags }) {
     console.log("Aviso: no se detectó un repositorio Git. La instalación continuará en el directorio actual.");
   }
 
-  const hasConfig = await configExists(projectDir);
+  await assertCurrentLayout(projectDir);
+  const { file: configFile, exists: hasConfig } = await locateConfig(projectDir);
   let existing = null;
   if (hasConfig) {
     existing = await loadConfig(projectDir);
@@ -59,7 +61,7 @@ export async function installCommand({ cwd, flags }) {
     conflicts: applied.conflicts,
     currentTask: { ...currentTask, created: currentTaskResult.created },
     roadmap: { ...roadmap, created: roadmapResult.created },
-    configPath: configPath(projectDir),
+    configPath: configFile,
   });
 
   const checks = await runChecks(projectDir);

@@ -71,6 +71,7 @@ Antes de crear un commit o finalizar la tarea, el Ejecutor debe verificar obliga
 1. **Estado ejecutable:** El código debe compilar limpiamente y no contener imports rotos ni referencias a componentes inexistentes.
 2. **Pruebas:** Ejecutar las pruebas unitarias e integración relevantes y comprobar que todas pasen exitosamente.
 3. **Limpieza:** No incluir archivos temporales, logs, artefactos de compilación (`.class`, `node_modules`, etc.) ni secretos o credenciales.
+4. **Archivos de la metodología:** `.ai-methodology/` está ignorada por Git; no forzar su inclusión con `git add -f`.
 
 ---
 

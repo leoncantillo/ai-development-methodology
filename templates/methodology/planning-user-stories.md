@@ -11,7 +11,7 @@ tags:
 
 **Propósito:** Definir el origen de los requerimientos desde las épicas, la formulación de historias de usuario y su articulación con el documento de ejecución operativa indicado en `workflow.current_task.path`.
 
-Las rutas de `planning.epics.path` y `planning.roadmap.path` son relativas a `knowledge.source.path` en `ai-methodology.config.json`. Esta versión usa `planning.unit: "epic"`; otras fuentes podrán incorporarse más adelante.
+Las rutas de `planning.epics.path` y `planning.roadmap.path` son relativas a `knowledge.source.path` en `.ai-methodology/config.json`. Esta versión usa `planning.unit: "epic"`; otras fuentes podrán incorporarse más adelante.
 
 ---
 

@@ -33,28 +33,37 @@ ai-methodology update
 
 ```text
 proyecto/
-├── .agents/
-│   └── workflow/
-│       ├── designer.md
-│       └── executor.md
-├── .ai-methodology/
-│   └── manifest.json
-├── docs/
-│   └── ai-development-methodology/
+├── .ai-methodology/            # metodología: ignorada por Git
+│   ├── .gitignore
+│   ├── config.json
+│   ├── manifest.json
+│   ├── current-task.md
+│   ├── agents/
+│   │   ├── designer.md
+│   │   ├── executor.md
+│   │   └── pka.md
+│   └── docs/
 │       ├── README.md
 │       ├── development-workflow.md
 │       ├── git-workflow.md
 │       ├── planning-user-stories.md
 │       └── project-foundation.md
-├── ai-methodology.config.json
-└── current-task.md
+└── docs/
+    └── knowledge/              # conocimiento: parte del proyecto
+        └── planning/
+            ├── epics/
+            └── roadmap.md
 ```
+
+Los archivos de la metodología quedan dentro de `.ai-methodology/`, y su `.gitignore` interno evita que se versionen, sin tocar el del proyecto. Para versionar alguno, añade excepciones en ese archivo; el instalador no lo sobrescribe.
+
+La base de conocimiento (con épicas y roadmap) pertenece al proyecto y se versiona con él. Su ubicación se registra en `knowledge.source.path`; `update` nunca la mueve.
 
 Las rutas de agentes y documentos pueden personalizarse. El manifiesto registra hashes para que `update` distinga archivos administrados de cambios locales.
 
 ## Configuración
 
-Cada proyecto tiene un `ai-methodology.config.json`. Esquema de la primera versión:
+Cada proyecto tiene un `.ai-methodology/config.json`. Las rutas son relativas a la raíz del proyecto. Esquema de la primera versión:
 
 ```json
 {
@@ -65,7 +74,7 @@ Cada proyecto tiene un `ai-methodology.config.json`. Esquema de la primera versi
   "knowledge": {
     "source": {
       "type": "local",
-      "path": "../mi_proyeto-knowledge"
+      "path": "docs/knowledge"
     },
     "graph": {
       "provider": "graphify",
@@ -83,7 +92,7 @@ Cada proyecto tiene un `ai-methodology.config.json`. Esquema de la primera versi
   },
   "workflow": {
     "current_task": {
-      "path": "current-task.md"
+      "path": ".ai-methodology/current-task.md"
     }
   }
 }
@@ -94,13 +103,25 @@ Cada proyecto tiene un `ai-methodology.config.json`. Esquema de la primera versi
 Campos opcionales:
 
 - `project.description`
-- `paths.agents` (por defecto `.agents/workflow`)
-- `paths.methodology` (por defecto `docs/ai-development-methodology`)
+- `paths.agents` (por defecto `.ai-methodology/agents`)
+- `paths.methodology` (por defecto `.ai-methodology/docs`)
 
 ```bash
 ai-methodology config --show
 ai-methodology config --set knowledge.graph.enabled true
 ```
+
+## Actualizar
+
+```bash
+npm install -g ai-methodology@latest
+ai-methodology update --dry-run
+ai-methodology update
+```
+
+Las versiones 0.2.0 y anteriores repartían los archivos entre `.agents/`, `docs/` y la raíz. `update` los detecta, los mueve a `.ai-methodology/` con sus cambios locales y luego actualiza su contenido. Conserva las rutas personalizadas y la base de conocimiento; si un destino ya existe, no mueve nada.
+
+Si los archivos movidos estaban versionados, Git mostrará su borrado en las rutas anteriores. Si `.ai-methodology/` ya tenía archivos versionados, ejecuta `git rm -r --cached .ai-methodology`.
 
 ## Comandos
 
@@ -109,7 +130,7 @@ ai-methodology config --set knowledge.graph.enabled true
 | `install` | Detecta el proyecto, pregunta lo necesario, escribe archivos y valida |
 | `config` | Consulta o modifica la configuración con validación previa al guardado |
 | `validate` | Comprueba config, agentes, documentos, rutas y Graphify si está habilitado |
-| `update` | Actualiza archivos administrados sin destruir cambios locales |
+| `update` | Actualiza archivos administrados y su ubicación sin destruir cambios locales |
 
 Códigos de salida de `validate`: `0` válido (con o sin advertencias), `1` inválido. `--strict` trata advertencias como error.
 

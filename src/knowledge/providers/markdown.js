@@ -1,6 +1,7 @@
 import path from "node:path";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { BaseKnowledgeProvider } from "./base.js";
+import { DEFAULT_PATHS } from "../../core/constants.js";
 import { resolveFromProject } from "../../core/project.js";
 import { isFile } from "../../utils/fs.js";
 import { CERTAINTY, PROVENANCE } from "../model/types.js";
@@ -40,7 +41,7 @@ export class MarkdownKnowledgeProvider extends BaseKnowledgeProvider {
    * Retorna la ruta absoluta del directorio de conocimiento.
    */
   getKnowledgeDir(projectDir, config) {
-    const sourcePath = config?.knowledge?.source?.path || "docs/knowledge";
+    const sourcePath = config?.knowledge?.source?.path || DEFAULT_PATHS.knowledge;
     return resolveFromProject(projectDir, sourcePath);
   }
 

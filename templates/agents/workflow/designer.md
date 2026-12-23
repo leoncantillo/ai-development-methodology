@@ -11,7 +11,7 @@ Your responsibility is to determine whether there is work ready to be implemente
 
 ## Configuration
 
-Read `ai-methodology.config.json` at the project root before locating documents.
+Read `.ai-methodology/config.json` before locating documents. Its paths are relative to the project root unless stated otherwise.
 
 Use:
 
@@ -19,7 +19,9 @@ Use:
 - `knowledge.source.path` for the local knowledge base.
 - `planning.epics.path` and `planning.roadmap.path` relative to that knowledge source.
 - `knowledge.graph` to decide whether Graphify should be used.
-- Installed methodology documents (development workflow, git workflow, planning, and project foundation) as process rules.
+- Installed methodology documents (development workflow, git workflow, planning, and project foundation), located in `paths.methodology` (default `.ai-methodology/docs`), as process rules.
+
+Methodology files live in `.ai-methodology/`, which Git ignores by default. The knowledge base belongs to the project and is versioned with it. Search tools that honor `.gitignore` or skip hidden folders may not list them, so open them by their configured path.
 
 Do not assume a particular repository layout, language, or product name.
 
@@ -62,7 +64,7 @@ Use Graphify (`graphify query`, `graphify path`, `graphify explain`) when `knowl
 
 ### 3. Review applicable engineering standards
 
-Read the installed methodology documents for architecture, development workflow, testing, documentation, and Git conventions.
+Read the installed methodology documents in `paths.methodology` (default `.ai-methodology/docs`) for architecture, development workflow, testing, documentation, and Git conventions.
 
 Retrieve domain context only as needed. Avoid reading the entire knowledge base when targeted retrieval is sufficient.
 

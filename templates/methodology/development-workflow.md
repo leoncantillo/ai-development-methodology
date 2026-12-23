@@ -10,9 +10,9 @@ tags:
 ---
 # Flujo de trabajo y coordinación: Diseñador y Ejecutor
 
-**Propósito:** Definir el modelo de trabajo desacoplado entre dos roles complementarios de IA: el **Diseñador/Planificador** (modelo reflexivo/inteligente) y el **Ejecutor** (modelo ligero/operativo), coordinados a través del documento de relevo configurado en `workflow.current_task.path` (por defecto `current-task.md`).
+**Propósito:** Definir el modelo de trabajo desacoplado entre dos roles complementarios de IA: el **Diseñador/Planificador** (modelo reflexivo/inteligente) y el **Ejecutor** (modelo ligero/operativo), coordinados a través del documento de relevo configurado en `workflow.current_task.path` (por defecto `.ai-methodology/current-task.md`).
 
-Las rutas de conocimiento, planificación, grafo y tarea actual se leen de `ai-methodology.config.json`. No asumir la estructura de un proyecto concreto.
+Las rutas de conocimiento, planificación, grafo y tarea actual se leen de `.ai-methodology/config.json`. No asumir la estructura de un proyecto concreto.
 
 Para conocer los principios de arquitectura y calidad, consultar [[project-foundation]]. Para las pautas operativas de Git, consultar [[git-workflow]].
 
