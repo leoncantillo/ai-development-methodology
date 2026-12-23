@@ -9,8 +9,9 @@ export async function makeTempDir() {
 }
 
 export async function writeProjectConfig(dir, config) {
+  await mkdir(path.join(dir, ".ai-methodology"), { recursive: true });
   await writeFile(
-    path.join(dir, "ai-methodology.config.json"),
+    path.join(dir, ".ai-methodology/config.json"),
     `${JSON.stringify(config, null, 2)}\n`,
     "utf8"
   );

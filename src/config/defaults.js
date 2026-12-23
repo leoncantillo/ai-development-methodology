@@ -1,5 +1,5 @@
 import path from "node:path";
-import { DEFAULT_CONFIG, DEFAULT_PATHS } from "../core/constants.js";
+import { DEFAULT_CONFIG, DEFAULT_PATHS, LEGACY_PATHS } from "../core/constants.js";
 import { deepMerge } from "../utils/object.js";
 
 export function createDefaultConfig({ projectName, overlay = {} } = {}) {
@@ -14,6 +14,21 @@ export function getAgentPath(config) {
 
 export function getMethodologyPath(config) {
   return config.paths?.methodology || DEFAULT_PATHS.methodology;
+}
+
+/**
+ * Las instalaciones antiguas omitían `paths` al usar los valores por defecto de
+ * entonces; se hacen explícitos para no confundirlos con los actuales.
+ */
+export function withLegacyPaths(config) {
+  return {
+    ...config,
+    paths: {
+      agents: LEGACY_PATHS.agents,
+      methodology: LEGACY_PATHS.methodology,
+      ...config.paths,
+    },
+  };
 }
 
 export function publicConfig(config) {

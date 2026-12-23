@@ -28,7 +28,7 @@ test("10. Ejecución mediante install: install --yes no bloquea el CLI y avisa d
   const result = await runCli(["install", "--yes", "--name", "onboarding-demo", "--cwd", dir]);
 
   assert.equal(result.code, 0, result.stderr || result.stdout);
-  const config = JSON.parse(await readFile(path.join(dir, "ai-methodology.config.json"), "utf8"));
+  const config = JSON.parse(await readFile(path.join(dir, ".ai-methodology/config.json"), "utf8"));
   assert.equal(config.project.name, "onboarding-demo");
 });
 
@@ -53,7 +53,7 @@ test("Escenario 2: Proyecto existente con conocimiento previo registra la fuente
   assert.equal(result.completed, true);
   assert.equal(result.skippedQuestions, true);
 
-  const updatedConfig = JSON.parse(await readFile(path.join(dir, "ai-methodology.config.json"), "utf8"));
+  const updatedConfig = JSON.parse(await readFile(path.join(dir, ".ai-methodology/config.json"), "utf8"));
   assert.equal(updatedConfig.knowledge.source.path, "docs/existing-wiki");
 });
 

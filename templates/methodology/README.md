@@ -8,7 +8,7 @@ tags:
 ---
 # Metodología de desarrollo asistido por IA
 
-Documentos de proceso que instala `ai-methodology`. Los agentes los consultan; la configuración del proyecto vive en `ai-methodology.config.json`.
+Documentos de proceso que instala `ai-methodology`. Los agentes los consultan; la configuración del proyecto vive en `.ai-methodology/config.json`.
 
 ## Mapa
 

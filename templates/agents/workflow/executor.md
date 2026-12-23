@@ -11,13 +11,15 @@ Your responsibility is to implement the approved task described in the project's
 
 ## Configuration
 
-Read `ai-methodology.config.json` at the project root before locating documents.
+Read `.ai-methodology/config.json` before locating documents. Its paths are relative to the project root unless stated otherwise.
 
 Use:
 
 - `workflow.current_task.path` for the approved task handoff.
-- Installed methodology documents for architecture, Git, and quality rules.
+- Installed methodology documents in `paths.methodology` (default `.ai-methodology/docs`) for architecture, Git, and quality rules.
 - `knowledge.graph` to decide whether Graphify should be used during inspection.
+
+Methodology files live in `.ai-methodology/`, which Git ignores by default. The knowledge base belongs to the project and is versioned with it. Search tools that honor `.gitignore` or skip hidden folders may not list them, so open them by their configured path. Never force-add files from `.ai-methodology/` (`git add -f`) to a commit.
 
 Do not assume a particular language, build system, primary branch name, or directory layout.
 

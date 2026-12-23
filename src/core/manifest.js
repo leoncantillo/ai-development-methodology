@@ -1,10 +1,10 @@
 import path from "node:path";
-import { MANIFEST_DIR, MANIFEST_FILENAME } from "./constants.js";
+import { METHODOLOGY_ROOT, MANIFEST_FILENAME } from "./constants.js";
 import { getPackageVersion } from "./package.js";
 import { isFile, readJson, writeJson } from "../utils/fs.js";
 
 export function manifestPath(projectDir) {
-  return path.join(projectDir, MANIFEST_DIR, MANIFEST_FILENAME);
+  return path.join(projectDir, METHODOLOGY_ROOT, MANIFEST_FILENAME);
 }
 
 export async function loadManifest(projectDir) {

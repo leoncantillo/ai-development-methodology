@@ -1,22 +1,14 @@
-import path from "node:path";
 import { CONFIG_FILENAME } from "../core/constants.js";
 import { CliError } from "../core/errors.js";
-import { isFile, pathExists, readJson, writeJson } from "../utils/fs.js";
-import { publicConfig } from "./defaults.js";
+import { readJson, writeJson } from "../utils/fs.js";
+import { locateConfig } from "../core/project.js";
+import { publicConfig, withLegacyPaths } from "./defaults.js";
 import { normalizeConfig } from "./normalize.js";
 import { assertValidConfig } from "./schema.js";
 
-export function configPath(projectDir) {
-  return path.join(projectDir, CONFIG_FILENAME);
-}
-
-export async function configExists(projectDir) {
-  return pathExists(configPath(projectDir));
-}
-
 export async function loadConfig(projectDir) {
-  const file = configPath(projectDir);
-  if (!(await isFile(file))) {
+  const { file, exists, legacy } = await locateConfig(projectDir);
+  if (!exists) {
     throw new CliError(
       `No se encontró ${CONFIG_FILENAME} en ${projectDir}. Ejecuta \`ai-methodology install\` primero.`
     );
@@ -26,14 +18,16 @@ export async function loadConfig(projectDir) {
   try {
     parsed = await readJson(file);
   } catch (error) {
-    throw new CliError(`No se pudo leer ${CONFIG_FILENAME}: ${error.message}`);
+    throw new CliError(`No se pudo leer ${file}: ${error.message}`);
   }
 
-  return assertValidConfig(normalizeConfig(parsed));
+  const config = assertValidConfig(parsed);
+  return normalizeConfig(legacy ? withLegacyPaths(config) : config);
 }
 
 export async function saveConfig(projectDir, config) {
   const valid = assertValidConfig(normalizeConfig(config));
-  await writeJson(configPath(projectDir), publicConfig(valid));
+  const { file } = await locateConfig(projectDir);
+  await writeJson(file, publicConfig(valid));
   return valid;
 }
